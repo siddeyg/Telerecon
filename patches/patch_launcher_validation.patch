@@ -1,0 +1,24 @@
+--- a/launcher.py
++++ b/launcher.py
+@@ -105,11 +105,16 @@
+
+
+ def get_choice(options):
+-    choose = int(input("\nPick a number: ")) - 1
+-
+-    if choose < 0 or choose >= len(options):
+-        print('Invalid choice')
++    try:
++        choose = int(input("\nPick a number: ")) - 1
++
++        if choose < 0 or choose >= len(options):
++            print('Invalid choice')
++            return None
++
++        return list(options.values())[choose]
++    except ValueError:
++        print('Invalid input. Please enter a number.')
+         return None
+-
+-    return list(options.values())[choose]
+

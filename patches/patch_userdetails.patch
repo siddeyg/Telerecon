@@ -1,0 +1,9 @@
+--- a/userdetails.py
++++ b/userdetails.py
+@@ -1,5 +1,6 @@
+ import os
+-
++import asyncio
+ import datetime
+
+ from telethon import TelegramClient
